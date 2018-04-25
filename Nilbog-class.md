@@ -65,14 +65,15 @@ Prevents deletion of elements matching `selector`.
 
 #### Options
 - `parent` (optional, default: `document.documentElement`) - Element to watch on. If this element is destroyed, observation will cease.
+- `onTreeDeletion` (optional, default: `false`) - If a parent of a matched element is deleted, what should Nilbog do?
+  - `false` - Do nothing. It's gone forever.
+  - `"recreate-full-tree"` - Recreate the entire tree of the deleted parent element.
+  - `"recreate-direct-path"` - Recreate the path(s) leading to the matched element(s), removing unnecessary relatives.
+  - `"place-at-top-level"` - Place matched elements where the deleted parent element was.
 
 #### Returns
 
 - [`Observer`](Observer-class) instance
-
-#### ⚠️ Notice
-
-This only observes direct deletion of the matched element. If a parent of the element is deleted, no action is taken. This may eventually be an option to reconstruct the tree in this case, but it isn't currently.
 
 ### <a id="protect-text"></a>`nilbog.protectText(selector, options = {})`
 
