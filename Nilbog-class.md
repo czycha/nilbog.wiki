@@ -136,7 +136,11 @@ Prevents deletion and protects text, classes, and attributes of element.
 
 #### Returns
 
-- `Observer` instance
+- `Object`:
+  - `preventDelete`: `Observer`
+  - `protectText`: `Observer`
+  - `protectClasses`: `Observer`
+  - `protectAttributes`: `Observer`
 
 ## Properties
 - `safe` (type `boolean`) - Is safe mode on?
