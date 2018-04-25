@@ -51,7 +51,7 @@ Prevents creation of elements matching `selector`.
 
 #### Returns
 
-- `Observer` instance
+- [`Observer`](Observer-class) instance
 
 ### <a id="prevent-delete"></a>`nilbog.preventDelete(selector, options = {})`
 
@@ -66,7 +66,7 @@ Prevents deletion of elements matching `selector`.
 
 #### Returns
 
-- `Observer` instance
+- [`Observer`](Observer-class) instance
 
 #### ⚠️ Notice
 
@@ -85,7 +85,7 @@ Prevents modification of inner text of elements matching `selector`.
 
 #### Returns
 
-- `Observer` instance
+- [`Observer`](Observer-class) instance
 
 ### <a id="protect-attributes"></a>`nilbog.protectAttributes(selector, options = {})`
 
@@ -101,7 +101,7 @@ Prevents actions on attributes of elements matching `selector`.
 
 #### Returns
 
-- `Observer` instance
+- [`Observer`](Observer-class) instance
 
 #### ⚠️ Notice
 
@@ -121,7 +121,7 @@ Prevents actions on classes of elements matching `selector`.
 
 #### Returns
 
-- `Observer` instance
+- [`Observer`](Observer-class) instance
 
 ### <a id="freeze"></a>`nilbog.freeze(selector, options = {})`
 
@@ -137,7 +137,7 @@ Prevents deletion and protects text, classes, and attributes of element.
 #### Returns
 
 - `Object`:
-  - `preventDelete`: `Observer`
+  - `preventDelete`: [`Observer`](Observer-class)
   - `protectText`: `Observer`
   - `protectClasses`: `Observer`
   - `protectAttributes`: `Observer`
