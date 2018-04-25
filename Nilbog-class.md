@@ -16,6 +16,8 @@ A `Nilbog` instance assigns observers to prevent certain mutating actions on DOM
 - [Rulesets](#rulesets)
 
 ## Safe mode
+> For a more detailed explanation, see [Conflict Management](Conflict-management).
+
 Safe mode keeps a record of every observer assigned by an instance of `Nilbog`. This prevents conflicts if there are multiple observers trying to operate on the same mutated element.
 
 ### Pros
