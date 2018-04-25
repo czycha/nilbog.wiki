@@ -10,6 +10,8 @@ A `Nilbog` instance assigns observers to prevent certain mutating actions on DOM
   - [`#protectText(selector, options = {})`](#protect-text)
   - [`#protectAttributes(selector, options = {})`](#protect-attributes)
   - [`#protectClasses(selector, options = {})`](#protect-classes)
+  - [`#freeze(selector, options = {})`](#freeze)
+- [Properties](#properties)
 - [Selectors](#selectors)
 - [Rulesets](#rulesets)
 
@@ -36,7 +38,7 @@ const nilbog = new Nilbog(false)  // safe mode: off
 
 - `safe` (optional, default: `true`) - Prevents conflicts between multiple Nilbog observers.
 
-### <a id="prevent-create"></a>`const observer = nilbog.preventCreate(selector, options = {})`
+### <a id="prevent-create"></a>`nilbog.preventCreate(selector, options = {})`
 
 Prevents creation of elements matching `selector`.
 
@@ -51,7 +53,7 @@ Prevents creation of elements matching `selector`.
 
 - `Observer` instance
 
-### <a id="prevent-delete"></a>`const observer = nilbog.preventDelete(selector, options = {})`
+### <a id="prevent-delete"></a>`nilbog.preventDelete(selector, options = {})`
 
 Prevents deletion of elements matching `selector`.
 
@@ -70,7 +72,7 @@ Prevents deletion of elements matching `selector`.
 
 This only observes direct deletion of the matched element. If a parent of the element is deleted, no action is taken. This may eventually be an option to reconstruct the tree in this case, but it isn't currently.
 
-### <a id="protect-text"></a>`const observer = nilbog.protectText(selector, options = {})`
+### <a id="protect-text"></a>`nilbog.protectText(selector, options = {})`
 
 Prevents modification of inner text of elements matching `selector`.
 
@@ -85,7 +87,7 @@ Prevents modification of inner text of elements matching `selector`.
 
 - `Observer` instance
 
-### <a id="protect-attributes"></a>`const observer = nilbog.protectAttributes(selector, options = {})`
+### <a id="protect-attributes"></a>`nilbog.protectAttributes(selector, options = {})`
 
 Prevents actions on attributes of elements matching `selector`.
 
@@ -105,7 +107,7 @@ Prevents actions on attributes of elements matching `selector`.
 
 This will refuse to act on changes to the `class` attribute. Use [`protectClasses`](#protect-classes) instead.
 
-### <a id="protect-classes"></a>`const observer = nilbog.protectClasses(selector, options = {})`
+### <a id="protect-classes"></a>`nilbog.protectClasses(selector, options = {})`
 
 Prevents actions on classes of elements matching `selector`.
 
@@ -120,6 +122,25 @@ Prevents actions on classes of elements matching `selector`.
 #### Returns
 
 - `Observer` instance
+
+### <a id="freeze"></a>`nilbog.freeze(selector, options = {})`
+
+Prevents deletion and protects text, classes, and attributes of element.
+
+#### Arguments
+
+- [`selector`](#selectors) (required) - Elements matching this will not be allowed to be mutated.
+
+#### Options
+- `parent` (optional, default: `document.documentElement`) - Element to watch on. If this element is destroyed, observation will cease.
+
+#### Returns
+
+- `Observer` instance
+
+## Properties
+- `safe` (type `boolean`) - Is safe mode on?
+- `conflictManager` (type `ConflictManager`) - Resolves conflicts when safe mode is on.
 
 ## Selectors
 
